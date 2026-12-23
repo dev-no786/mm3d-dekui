@@ -1562,6 +1562,9 @@ void GMainWindow::ConnectWidgetEvents() {
             OnMenuAboutCitra();
 #endif
         }
+        if (restart.exchange(false) && !game_path.isEmpty()) {
+            BootGame(QString(game_path));
+        }
         if (quit.exchange(false)) close();
         if (MM3D::step_requested.exchange(false) && system.IsPoweredOn() &&
             system.frame_limiter.IsFrameAdvancing()) {

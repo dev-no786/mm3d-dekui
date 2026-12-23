@@ -4123,6 +4123,10 @@ void Overlay::Draw(vk::CommandBuffer command, vk::Framebuffer framebuffer,
         ImGui::Separator();
         if(ImGui::Button("Resume"))ToggleOverlay();
         ImGui::SameLine();
+        if(ImGui::Button("Restart game")) {
+            overlay_visible.store(false);
+            PlayerSettings::restart.store(true);
+        }
         if(ImGui::Button("Quit game")) PlayerSettings::quit.store(true);
         }
 #if !defined(ENABLE_MM3D_GAME_FOLDER) && !defined(__ANDROID__)

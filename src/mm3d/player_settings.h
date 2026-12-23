@@ -30,5 +30,5 @@ inline bool SupportedLanguage(int value) {
            (Region::active_title == Region::Europe && (value == 3 || value == 4));
 }
 inline std::atomic<bool> fullscreen_shortcut{false}, textures_shortcut{false};
-inline std::atomic<bool> controls{false}, fullscreen{false}, quit{false}, about{false};
+inline std::atomic<bool> controls{false}, fullscreen{false}, quit{false}, restart{false}, about{false};
 }
